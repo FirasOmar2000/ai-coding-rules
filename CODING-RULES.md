@@ -25,6 +25,14 @@ Rules are numbered permanently. A rule's number never changes, so you can refer 
   16. [Suggest a Meaningful Commit Message](#16-suggest-a-meaningful-commit-message)
   17. [Plan Before Building](#17-plan-before-building)
   18. [Prevent Race Conditions](#18-prevent-race-conditions)
+  19. [Give Each Language Its Own URL](#19-give-each-language-its-own-url)
+  20. [Update the Version and Changelog](#20-update-the-version-and-changelog)
+  21. [Ask Instead of Guessing](#21-ask-instead-of-guessing)
+  22. [Label Sample Data and Never Fake Results](#22-label-sample-data-and-never-fake-results)
+  23. [Ask Before Destructive Actions](#23-ask-before-destructive-actions)
+  24. [Make the UI Accessible](#24-make-the-ui-accessible)
+  25. [Support Right-to-Left Languages](#25-support-right-to-left-languages)
+  26. [Store Dates in UTC](#26-store-dates-in-utc)
 - [General Instructions](#general-instructions)
 - [Copy-Ready Version](#copy-ready-version)
 - [Adding a New Rule](#adding-a-new-rule)
@@ -185,6 +193,78 @@ if (result.rowCount === 0) {
 }
 ```
 
+### 19. Give Each Language Its Own URL
+
+When a website supports more than one language, give each language its own URL. Keep the main language without a prefix and add a language prefix for each other language, such as `/en`. The language switcher must take the user to the same page in the other language, not just change the text on the current page. Set the correct `lang` attribute on each page, and add `hreflang` links so search engines know which pages are translations of each other.
+
+**Why it matters:** When the language is only stored in the app's state, a page refresh can reset it, links cannot be shared in a specific language, and search engines see only one language. A separate URL for each language solves all three.
+
+```text
+Arabic (main):  example.com/about
+English:        example.com/en/about
+```
+
+### 20. Update the Version and Changelog
+
+If the project uses version numbers, update the version after each completed change using semantic versioning (`MAJOR.MINOR.PATCH`): increase PATCH for bug fixes, MINOR for new features that don't break existing behavior, and MAJOR for changes that break existing behavior. Add a short entry to `CHANGELOG.md` that describes what changed.
+
+**Why it matters:** A clear version number and changelog show users and developers what changed between releases and whether an update is safe to install.
+
+```text
+2.4.1 → 2.4.2   Bug fix
+2.4.1 → 2.5.0   New feature
+2.4.1 → 3.0.0   Breaking change
+```
+
+### 21. Ask Instead of Guessing
+
+When a request is unclear, incomplete, or can be understood in more than one way, ask a short clarifying question before writing code. Don't fill gaps with assumptions about important behavior. For small details, choose a sensible default and mention it.
+
+**Why it matters:** Building the wrong thing with confidence wastes more time than asking one question. Much of the rework with AI assistants comes from misunderstood requests.
+
+### 22. Label Sample Data and Never Fake Results
+
+Use sample data during development when it helps test the interface, but keep it in a clearly named separate file or seed script, never mixed into real logic. Never hard-code results, fake a successful response, or skip or disable failing tests to make something look like it works. Clearly state what is unfinished or still uses sample data.
+
+**Why it matters:** Sample data makes it easy to try a feature before real data exists. Hidden fake data and fake results look finished, reach real users by mistake, and hide real bugs.
+
+```text
+Good: data/sample-products.js with 20 clearly labeled test products
+Bad:  a cart that always shows "Total: $120", whatever the user selects
+```
+
+### 23. Ask Before Destructive Actions
+
+Never delete files or data, drop or reset database tables, run migrations that remove data, overwrite configuration, or force-push to a repository without explicit approval. Before asking, explain what the action will do and what will be lost, and suggest a backup when possible.
+
+**Why it matters:** Destructive actions are often impossible to undo. A single unapproved command can erase real user data or hours of work.
+
+### 24. Make the UI Accessible
+
+Make every interface usable by people with disabilities. Add alt text to meaningful images, labels to form fields, and visible focus states. Use semantic HTML elements such as `button` and `nav`, make sure everything works with a keyboard, and keep text contrast readable.
+
+**Why it matters:** Accessible interfaces work for more people, including users of screen readers and people who cannot use a mouse. Accessibility also improves SEO and is a legal requirement in many countries.
+
+### 25. Support Right-to-Left Languages
+
+When the interface supports a right-to-left language such as Arabic, set `dir="rtl"` for that language and make the layout mirror correctly. Use CSS logical properties such as `margin-inline-start` instead of `margin-left`, flip directional icons such as arrows, and test every page in both directions.
+
+**Why it matters:** A layout built only for left-to-right languages looks broken in Arabic: text aligns to the wrong side, icons point the wrong way, and spacing ends up in the wrong place.
+
+```css
+/* Bad: breaks in right-to-left layouts */
+.card { margin-left: 16px; }
+
+/* Good: works in both directions */
+.card { margin-inline-start: 16px; }
+```
+
+### 26. Store Dates in UTC
+
+Store dates and times in UTC in the database, and convert them to the user's time zone only when displaying them. Use built-in time zone support or a reliable date library instead of manual calculations. Store date-only values, such as booking dates, as dates without a time, so they don't shift by a day.
+
+**Why it matters:** Mixing time zones leads to bookings at the wrong time, events on the wrong day, and reports that don't match. One standard time keeps data consistent everywhere.
+
 ---
 
 ## General Instructions
@@ -241,6 +321,14 @@ Follow these coding rules:
    - Implementation plan: what gets built, and in what order.
    Follow these documents while building. If a request conflicts with them, point out the conflict and ask before continuing.
 18. Prevent Race Conditions: When two requests can change the same data at the same time, such as stock, seats, balances, or counters, never check a value in one step and update it in another. Make the database check and update in a single atomic step, for example with a conditional update, and confirm that a row was actually changed. When several changes must happen together, use a transaction and lock the rows being changed. Review existing code for this "check, then write" pattern and fix it.
+19. Give Each Language Its Own URL: When a website supports more than one language, give each language its own URL. Keep the main language without a prefix and add a language prefix for each other language, such as /en. The language switcher must take the user to the same page in the other language, not just change the text on the current page. Set the correct lang attribute on each page, and add hreflang links so search engines know which pages are translations of each other.
+20. Update the Version and Changelog: If the project uses version numbers, update the version after each completed change using semantic versioning (MAJOR.MINOR.PATCH): increase PATCH for bug fixes, MINOR for new features that don't break existing behavior, and MAJOR for changes that break existing behavior. Add a short entry to CHANGELOG.md that describes what changed.
+21. Ask Instead of Guessing: When a request is unclear, incomplete, or can be understood in more than one way, ask a short clarifying question before writing code. Don't fill gaps with assumptions about important behavior. For small details, choose a sensible default and mention it.
+22. Label Sample Data and Never Fake Results: Use sample data during development when it helps test the interface, but keep it in a clearly named separate file or seed script, never mixed into real logic. Never hard-code results, fake a successful response, or skip or disable failing tests to make something look like it works. Clearly state what is unfinished or still uses sample data.
+23. Ask Before Destructive Actions: Never delete files or data, drop or reset database tables, run migrations that remove data, overwrite configuration, or force-push to a repository without explicit approval. Before asking, explain what the action will do and what will be lost, and suggest a backup when possible.
+24. Make the UI Accessible: Make every interface usable by people with disabilities. Add alt text to meaningful images, labels to form fields, and visible focus states. Use semantic HTML elements such as button and nav, make sure everything works with a keyboard, and keep text contrast readable.
+25. Support Right-to-Left Languages: When the interface supports a right-to-left language such as Arabic, set dir="rtl" for that language and make the layout mirror correctly. Use CSS logical properties such as margin-inline-start instead of margin-left, flip directional icons such as arrows, and test every page in both directions.
+26. Store Dates in UTC: Store dates and times in UTC in the database, and convert them to the user's time zone only when displaying them. Use built-in time zone support or a reliable date library instead of manual calculations. Store date-only values, such as booking dates, as dates without a time, so they don't shift by a day.
 
 General instructions:
 - Don't install unnecessary packages. Use existing libraries whenever possible.
@@ -264,6 +352,7 @@ Follow these steps so the collection stays consistent as it grows.
    - The [Rules](#rules) section in this file
    - The [Copy-Ready Version](#copy-ready-version) in this file
    - The Coding Rules list in [README.md](README.md)
+7. **Record the change** in [CHANGELOG.md](CHANGELOG.md) under a new minor version (for example, `1.1.0`).
 
 ### Rule template
 

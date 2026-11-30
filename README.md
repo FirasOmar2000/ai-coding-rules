@@ -109,6 +109,30 @@ A summary of all rules is below. See [CODING-RULES.md](CODING-RULES.md) for the 
 18. **Prevent Race Conditions**
     When two requests can change the same data at the same time, never check a value and update it in separate steps. Let the database do both in one atomic step, or use a transaction that locks the row.
 
+19. **Give Each Language Its Own URL**
+    When a website supports more than one language, give each language its own URL path, such as `/en/about`. The language switcher should take the user to the same page in the other language.
+
+20. **Update the Version and Changelog**
+    If the project uses version numbers, update the version after each change using semantic versioning (`MAJOR.MINOR.PATCH`), and add an entry to `CHANGELOG.md`.
+
+21. **Ask Instead of Guessing**
+    When a request is unclear or can be understood in more than one way, ask a short clarifying question before writing code.
+
+22. **Label Sample Data and Never Fake Results**
+    Keep sample data in a clearly named separate file, never mixed into real logic. Never hard-code results or fake a working feature, and clearly state what is unfinished.
+
+23. **Ask Before Destructive Actions**
+    Never delete data, reset the database, or force-push without explicit approval. Explain what will be lost before asking.
+
+24. **Make the UI Accessible**
+    Make every interface usable by people with disabilities: alt text, form labels, keyboard support, semantic HTML, and readable contrast.
+
+25. **Support Right-to-Left Languages**
+    For right-to-left languages such as Arabic, set `dir="rtl"`, use CSS logical properties, and make sure the layout mirrors correctly.
+
+26. **Store Dates in UTC**
+    Store dates and times in UTC, and convert them to the user's time zone only when displaying them.
+
 ## General Instructions
 
 These apply to every task, alongside the numbered rules.
@@ -123,6 +147,7 @@ These apply to every task, alongside the numbered rules.
 .
 ├── README.md         # Project introduction and rule summary
 ├── CODING-RULES.md   # Complete rule collection and copy-ready version
+├── CHANGELOG.md      # Version history
 └── LICENSE           # MIT License
 ```
 
@@ -140,7 +165,7 @@ Contributions are welcome. You can help by suggesting new rules or improving exi
 1. Follow the steps in [Adding a New Rule](CODING-RULES.md#adding-a-new-rule).
 2. Give a new rule the next available number. Never renumber existing rules.
 3. Keep the same writing style: a short title, a direct instruction, and a brief explanation.
-4. Update both `CODING-RULES.md` and `README.md` so they stay consistent.
+4. Update `CODING-RULES.md` and `README.md` so they stay consistent, and add an entry to `CHANGELOG.md`.
 
 **A good rule is:**
 
