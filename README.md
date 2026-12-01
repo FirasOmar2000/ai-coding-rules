@@ -133,6 +133,9 @@ A summary of all rules is below. See [CODING-RULES.md](CODING-RULES.md) for the 
 26. **Store Dates in UTC**
     Store dates and times in UTC, and convert them to the user's time zone only when displaying them.
 
+27. **Break the Project Into a Daily Task Plan**
+    Before starting a project, ask about the deadline, available hours, and who does which tasks. Then break the work into small, estimated tasks and a day-by-day plan.
+
 ## General Instructions
 
 These apply to every task, alongside the numbered rules.

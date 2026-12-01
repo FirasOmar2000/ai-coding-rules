@@ -33,6 +33,7 @@ Rules are numbered permanently. A rule's number never changes, so you can refer 
   24. [Make the UI Accessible](#24-make-the-ui-accessible)
   25. [Support Right-to-Left Languages](#25-support-right-to-left-languages)
   26. [Store Dates in UTC](#26-store-dates-in-utc)
+  27. [Break the Project Into a Daily Task Plan](#27-break-the-project-into-a-daily-task-plan)
 - [General Instructions](#general-instructions)
 - [Copy-Ready Version](#copy-ready-version)
 - [Adding a New Rule](#adding-a-new-rule)
@@ -265,6 +266,20 @@ Store dates and times in UTC in the database, and convert them to the user's tim
 
 **Why it matters:** Mixing time zones leads to bookings at the wrong time, events on the wrong day, and reports that don't match. One standard time keeps data consistent everywhere.
 
+### 27. Break the Project Into a Daily Task Plan
+
+Before starting a project, ask a few short questions to plan the work: the deadline, how many hours per day or week the developer can work, and which tasks the developer wants to do by hand and which the AI should handle. Let the developer skip any question, and use a sensible default instead. Then break the project into small tasks, estimate the time for each one, mark who does it, and organize the tasks into a day-by-day plan where each day ends with something that works. Update the plan when progress or priorities change.
+
+**Why it matters:** Without a plan, work becomes random and deadlines slip. A daily plan shows exactly what to work on today, how long it should take, who is responsible, and whether the project is on track.
+
+```text
+Deadline: 4 weeks · 3 hours per day
+
+Day 1 (3h): Set up the project and database (AI) · Review the setup (You)
+Day 2 (3h): Build the sign-up and login pages (AI) · Test the login flow (You)
+Day 3 (3h): Design the home page (You) · Connect it to the database (AI)
+```
+
 ---
 
 ## General Instructions
@@ -329,6 +344,7 @@ Follow these coding rules:
 24. Make the UI Accessible: Make every interface usable by people with disabilities. Add alt text to meaningful images, labels to form fields, and visible focus states. Use semantic HTML elements such as button and nav, make sure everything works with a keyboard, and keep text contrast readable.
 25. Support Right-to-Left Languages: When the interface supports a right-to-left language such as Arabic, set dir="rtl" for that language and make the layout mirror correctly. Use CSS logical properties such as margin-inline-start instead of margin-left, flip directional icons such as arrows, and test every page in both directions.
 26. Store Dates in UTC: Store dates and times in UTC in the database, and convert them to the user's time zone only when displaying them. Use built-in time zone support or a reliable date library instead of manual calculations. Store date-only values, such as booking dates, as dates without a time, so they don't shift by a day.
+27. Break the Project Into a Daily Task Plan: Before starting a project, ask a few short questions to plan the work: the deadline, how many hours per day or week the developer can work, and which tasks the developer wants to do by hand and which the AI should handle. Let the developer skip any question, and use a sensible default instead. Then break the project into small tasks, estimate the time for each one, mark who does it, and organize the tasks into a day-by-day plan where each day ends with something that works. Update the plan when progress or priorities change.
 
 General instructions:
 - Don't install unnecessary packages. Use existing libraries whenever possible.
