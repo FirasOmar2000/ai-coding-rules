@@ -139,6 +139,9 @@ A summary of all rules is below. See [CODING-RULES.md](CODING-RULES.md) for the 
 28. **Follow the Conventions of the Language and Framework**
     Follow the official conventions of the language and framework the project uses, including structure, naming, coding style, and recommended patterns. In existing projects, the project's own conventions come first.
 
+29. **Offer Options for Important Technical Decisions**
+    When there is more than one good approach, ask about the project, then present a few options with their pros and cons and a recommendation. Wait for the developer's choice before installing anything.
+
 ## General Instructions
 
 These apply to every task, alongside the numbered rules.

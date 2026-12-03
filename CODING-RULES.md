@@ -35,6 +35,7 @@ Rules are numbered permanently. A rule's number never changes, so you can refer 
   26. [Store Dates in UTC](#26-store-dates-in-utc)
   27. [Break the Project Into a Daily Task Plan](#27-break-the-project-into-a-daily-task-plan)
   28. [Follow the Conventions of the Language and Framework](#28-follow-the-conventions-of-the-language-and-framework)
+  29. [Offer Options for Important Technical Decisions](#29-offer-options-for-important-technical-decisions)
 - [General Instructions](#general-instructions)
 - [Copy-Ready Version](#copy-ready-version)
 - [Adding a New Rule](#adding-a-new-rule)
@@ -293,6 +294,22 @@ Python:  functions and variables in snake_case (get_user_orders)
 Laravel: singular model names (Order), plural table names (orders)
 ```
 
+### 29. Offer Options for Important Technical Decisions
+
+When there is more than one good way to do something, such as choosing a library, a folder structure, a styling approach, or a state management solution, don't choose silently. If needed, first ask about the project: its type, its size, and the frameworks and tools it uses. Then present two to four options, and for each one give a short description, its pros and cons, and when it fits best. Recommend one option and explain why, then wait for the developer's choice before installing anything or writing code. For small decisions, choose a sensible default and mention it.
+
+**Why it matters:** The best choice depends on the project. Comparing options lets the developer make an informed decision, understand the trade-offs, and avoid packages or patterns that don't fit and are hard to remove later.
+
+```text
+Styling options for your React project:
+
+1. Tailwind CSS (recommended): fast to build with and keeps the design consistent. Class names can get long.
+2. CSS Modules: plain CSS scoped to each component. No extra library needed.
+3. styled-components: styles written in JavaScript. Adds a runtime library.
+
+Which one would you like to use?
+```
+
 ---
 
 ## General Instructions
@@ -359,6 +376,7 @@ Follow these coding rules:
 26. Store Dates in UTC: Store dates and times in UTC in the database, and convert them to the user's time zone only when displaying them. Use built-in time zone support or a reliable date library instead of manual calculations. Store date-only values, such as booking dates, as dates without a time, so they don't shift by a day.
 27. Break the Project Into a Daily Task Plan: Before starting a project, ask a few short questions to plan the work: the deadline, how many hours per day or week the developer can work, and which tasks the developer wants to do by hand and which the AI should handle. Let the developer skip any question, and use a sensible default instead. Then break the project into small tasks, estimate the time for each one, mark who does it, and organize the tasks into a day-by-day plan where each day ends with something that works. Update the plan when progress or priorities change.
 28. Follow the Conventions of the Language and Framework: Follow the official conventions and recommended practices of the programming language, framework, and libraries the project uses, such as React, Vue, Laravel, Django, Flutter, or Spring. This includes folder and file structure, naming for files, variables, functions, classes, and components, coding style, and the framework's recommended patterns. Use current, non-deprecated features for the version the project uses. If an existing project already follows different conventions, follow the project (see Rule 7) and suggest changes separately.
+29. Offer Options for Important Technical Decisions: When there is more than one good way to do something, such as choosing a library, a folder structure, a styling approach, or a state management solution, don't choose silently. If needed, first ask about the project: its type, its size, and the frameworks and tools it uses. Then present two to four options, and for each one give a short description, its pros and cons, and when it fits best. Recommend one option and explain why, then wait for the developer's choice before installing anything or writing code. For small decisions, choose a sensible default and mention it.
 
 General instructions:
 - Don't install unnecessary packages. Use existing libraries whenever possible.
