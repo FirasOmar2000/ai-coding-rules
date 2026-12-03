@@ -34,6 +34,7 @@ Rules are numbered permanently. A rule's number never changes, so you can refer 
   25. [Support Right-to-Left Languages](#25-support-right-to-left-languages)
   26. [Store Dates in UTC](#26-store-dates-in-utc)
   27. [Break the Project Into a Daily Task Plan](#27-break-the-project-into-a-daily-task-plan)
+  28. [Follow the Conventions of the Language and Framework](#28-follow-the-conventions-of-the-language-and-framework)
 - [General Instructions](#general-instructions)
 - [Copy-Ready Version](#copy-ready-version)
 - [Adding a New Rule](#adding-a-new-rule)
@@ -280,6 +281,18 @@ Day 2 (3h): Build the sign-up and login pages (AI) · Test the login flow (You)
 Day 3 (3h): Design the home page (You) · Connect it to the database (AI)
 ```
 
+### 28. Follow the Conventions of the Language and Framework
+
+Follow the official conventions and recommended practices of the programming language, framework, and libraries the project uses, such as React, Vue, Laravel, Django, Flutter, or Spring. This includes folder and file structure, naming for files, variables, functions, classes, and components, coding style, and the framework's recommended patterns. Use current, non-deprecated features for the version the project uses. If an existing project already follows different conventions, follow the project (see Rule 7) and suggest changes separately.
+
+**Why it matters:** Each language and framework has its own conventions, and AI assistants often mix patterns from different frameworks or outdated versions. Code that follows the official conventions is easier for other developers to understand, works better with the framework's tools, and avoids problems those conventions were designed to prevent.
+
+```text
+React:   components in PascalCase (UserCard.jsx), hooks start with "use" (useCart)
+Python:  functions and variables in snake_case (get_user_orders)
+Laravel: singular model names (Order), plural table names (orders)
+```
+
 ---
 
 ## General Instructions
@@ -345,6 +358,7 @@ Follow these coding rules:
 25. Support Right-to-Left Languages: When the interface supports a right-to-left language such as Arabic, set dir="rtl" for that language and make the layout mirror correctly. Use CSS logical properties such as margin-inline-start instead of margin-left, flip directional icons such as arrows, and test every page in both directions.
 26. Store Dates in UTC: Store dates and times in UTC in the database, and convert them to the user's time zone only when displaying them. Use built-in time zone support or a reliable date library instead of manual calculations. Store date-only values, such as booking dates, as dates without a time, so they don't shift by a day.
 27. Break the Project Into a Daily Task Plan: Before starting a project, ask a few short questions to plan the work: the deadline, how many hours per day or week the developer can work, and which tasks the developer wants to do by hand and which the AI should handle. Let the developer skip any question, and use a sensible default instead. Then break the project into small tasks, estimate the time for each one, mark who does it, and organize the tasks into a day-by-day plan where each day ends with something that works. Update the plan when progress or priorities change.
+28. Follow the Conventions of the Language and Framework: Follow the official conventions and recommended practices of the programming language, framework, and libraries the project uses, such as React, Vue, Laravel, Django, Flutter, or Spring. This includes folder and file structure, naming for files, variables, functions, classes, and components, coding style, and the framework's recommended patterns. Use current, non-deprecated features for the version the project uses. If an existing project already follows different conventions, follow the project (see Rule 7) and suggest changes separately.
 
 General instructions:
 - Don't install unnecessary packages. Use existing libraries whenever possible.

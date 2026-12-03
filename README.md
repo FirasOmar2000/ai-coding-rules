@@ -136,6 +136,9 @@ A summary of all rules is below. See [CODING-RULES.md](CODING-RULES.md) for the 
 27. **Break the Project Into a Daily Task Plan**
     Before starting a project, ask about the deadline, available hours, and who does which tasks. Then break the work into small, estimated tasks and a day-by-day plan.
 
+28. **Follow the Conventions of the Language and Framework**
+    Follow the official conventions of the language and framework the project uses, including structure, naming, coding style, and recommended patterns. In existing projects, the project's own conventions come first.
+
 ## General Instructions
 
 These apply to every task, alongside the numbered rules.
